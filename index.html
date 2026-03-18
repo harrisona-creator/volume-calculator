@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Outbound Guys — Volume Calculator</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f5f4f8;
+    --white: #ffffff;
+    --black: #0d0d0f;
+    --purple: #6c3fe0;
+    --purple-light: #8b5cf6;
+    --purple-pale: #ede9fe;
+    --purple-mid: #ddd6fe;
+    --red: #dc2626;
+    --red-pale: #fee2e2;
+    --yellow: #b45309;
+    --yellow-pale: #fef3c7;
+    --green: #15803d;
+    --green-pale: #dcfce7;
+    --border: #e4e1ee;
+    --text: #16141f;
+    --muted: #6b7280;
+    --card: #ffffff;
+    --radius: 14px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ── HEADER ── */
+  .header {
+    background: var(--black);
+    padding: 36px 24px 32px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .header::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--purple), var(--purple-light), var(--purple), transparent);
+  }
+  .header::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(circle at 1px 1px, rgba(108,63,224,0.15) 1px, transparent 0);
+    background-size: 28px 28px;
+    pointer-events: none;
+  }
+  .header-inner { position: relative; z-index: 1; }
+  .header-badge {
+    display: inline-block;
+    background: rgba(108,63,224,0.2);
+    border: 1px solid rgba(108,63,224,0.4);
+    color: var(--purple-light);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 5px 14px;
+    border-radius: 100px;
+    margin-bottom: 18px;
+  }
+  .header-title {
+    font-family: 'Outfit', sans-serif;
+    font-size: clamp(26px, 5vw, 44px);
+    font-weight: 800;
+    color: var(--white);
+    line-height: 1.1;
+    letter-spacing: -0.5px;
+  }
+  .header-title span { color: var(--purple-light); }
+  .header-sub {
+    margin-top: 12px;
+    font-size: 15px;
+    color: rgba(255,255,255,0.5);
+    font-weight: 400;
+  }
+
+  /* ── CONTAINER ── */
+  .container {
+    max-width: 740px;
+    margin: 0 auto;
+    padding: 36px 20px 72px;
+  }
+
+  /* ── SLIDER CARD ── */
+  .input-card {
+    background: var(--card);
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius);
+    padding: 32px 28px;
+    margin-bottom: 16px;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+  }
+
+  .field-label {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 20px;
+    display: block;
+  }
+
+  /* Slider group */
+  .slider-group {
+    margin-bottom: 32px;
+  }
+  .slider-group:last-child { margin-bottom: 0; }
+
+  .slider-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 12px;
+  }
+  .slider-name {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text);
+  }
+  .slider-value {
+    font-family: 'Outfit', sans-serif;
+    font-size: 28px;
+    font-weight: 800;
+    color: var(--purple);
+    line-height: 1;
+  }
+  .slider-value span {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--muted);
+    margin-left: 4px;
+    font-family: 'DM Sans', sans-serif;
+  }
+
+  /* Custom range slider */
+  input[type=range] {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100%;
+    height: 6px;
+    border-radius: 100px;
+    background: var(--border);
+    outline: none;
+    cursor: pointer;
+  }
+  input[type=range]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: var(--purple);
+    cursor: pointer;
+    border: 3px solid white;
+    box-shadow: 0 2px 8px rgba(108,63,224,0.4);
+    transition: box-shadow 0.2s;
+  }
+  input[type=range]::-webkit-slider-thumb:hover {
+    box-shadow: 0 2px 16px rgba(108,63,224,0.6);
+  }
+  input[type=range]::-moz-range-thumb {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: var(--purple);
+    cursor: pointer;
+    border: 3px solid white;
+    box-shadow: 0 2px 8px rgba(108,63,224,0.4);
+  }
+
+  .slider-range-labels {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 6px;
+    font-size: 11px;
+    color: var(--muted);
+    font-weight: 500;
+  }
+
+  /* Divider */
+  .divider {
+    height: 1px;
+    background: var(--border);
+    margin: 28px 0;
+  }
+
+  /* ── RESULTS ── */
+  .results-title {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .results-title::before {
+    content: '';
+    display: inline-block;
+    width: 3px;
+    height: 14px;
+    border-radius: 2px;
+    background: var(--purple);
+    flex-shrink: 0;
+  }
+
+  /* Main result cards */
+  .results-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+
+  .result-card {
+    background: var(--card);
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius);
+    padding: 22px 18px;
+    text-align: center;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+    transition: border-color 0.2s;
+  }
+  .result-card.highlight {
+    border-color: var(--purple);
+    background: var(--purple-pale);
+  }
+  .result-num {
+    font-family: 'Outfit', sans-serif;
+    font-size: 36px;
+    font-weight: 800;
+    color: var(--purple);
+    display: block;
+    line-height: 1;
+    margin-bottom: 6px;
+  }
+  .result-card.highlight .result-num { color: var(--purple); }
+  .result-label {
+    font-size: 12px;
+    color: var(--muted);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    line-height: 1.4;
+  }
+
+  /* Breakdown card */
+  .section-card {
+    background: var(--card);
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius);
+    padding: 24px 28px;
+    margin-bottom: 16px;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+  }
+  .section-hdr {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .section-hdr::before {
+    content: '';
+    display: inline-block;
+    width: 3px;
+    height: 14px;
+    border-radius: 2px;
+    background: var(--purple);
+    flex-shrink: 0;
+  }
+
+  /* Breakdown rows */
+  .breakdown-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .breakdown-row:last-child { border-bottom: none; padding-bottom: 0; }
+  .breakdown-row:first-child { padding-top: 0; }
+  .breakdown-left {
+    font-size: 14px;
+    color: var(--text);
+    line-height: 1.4;
+  }
+  .breakdown-left strong { font-weight: 600; }
+  .breakdown-left small { display: block; font-size: 12px; color: var(--muted); margin-top: 2px; }
+  .breakdown-right {
+    font-family: 'Outfit', sans-serif;
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--purple);
+    white-space: nowrap;
+    margin-left: 16px;
+  }
+
+  /* Reply rate section */
+  .reply-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+  }
+  .reply-card {
+    background: var(--bg);
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    padding: 16px 12px;
+    text-align: center;
+  }
+  .reply-rate {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 6px;
+  }
+  .reply-num {
+    font-family: 'Outfit', sans-serif;
+    font-size: 22px;
+    font-weight: 800;
+    color: var(--text);
+    display: block;
+    margin-bottom: 2px;
+  }
+  .reply-label {
+    font-size: 11px;
+    color: var(--muted);
+  }
+  .reply-card.good .reply-num { color: var(--green); }
+  .reply-card.avg .reply-num { color: #d97706; }
+  .reply-card.low .reply-num { color: var(--purple); }
+
+  /* Warmup notice */
+  .notice {
+    background: var(--yellow-pale);
+    border: 1.5px solid #fcd34d;
+    border-radius: var(--radius);
+    padding: 18px 20px;
+    margin-bottom: 16px;
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+  }
+  .notice-icon { font-size: 20px; flex-shrink: 0; }
+  .notice-text { font-size: 14px; line-height: 1.6; color: var(--text); }
+  .notice-text strong { font-weight: 600; }
+
+  /* CTA */
+  .cta-block {
+    background: var(--black);
+    border-radius: var(--radius);
+    padding: 32px 28px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    margin-top: 8px;
+  }
+  .cta-block::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(circle at 1px 1px, rgba(108,63,224,0.12) 1px, transparent 0);
+    background-size: 24px 24px;
+  }
+  .cta-inner { position: relative; z-index: 1; }
+  .cta-eyebrow {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--purple-light);
+    margin-bottom: 10px;
+  }
+  .cta-title {
+    font-family: 'Outfit', sans-serif;
+    font-size: 22px;
+    font-weight: 800;
+    color: var(--white);
+    margin-bottom: 8px;
+    line-height: 1.2;
+  }
+  .cta-sub {
+    font-size: 14px;
+    color: rgba(255,255,255,0.5);
+    margin-bottom: 22px;
+    line-height: 1.5;
+  }
+  .cta-btn {
+    display: inline-block;
+    background: var(--purple);
+    color: var(--white);
+    text-decoration: none;
+    padding: 14px 32px;
+    border-radius: 10px;
+    font-family: 'Outfit', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+    transition: background 0.2s, transform 0.1s;
+    box-shadow: 0 4px 20px rgba(108,63,224,0.5);
+  }
+  .cta-btn:hover { background: var(--purple-light); transform: translateY(-1px); }
+
+  /* Footer */
+  .footer {
+    text-align: center;
+    padding: 24px 20px;
+    font-size: 12px;
+    color: var(--muted);
+    border-top: 1px solid var(--border);
+  }
+  .footer a { color: var(--purple); text-decoration: none; font-weight: 600; }
+  .footer a:hover { text-decoration: underline; }
+
+  @media (max-width: 520px) {
+    .results-grid { grid-template-columns: 1fr 1fr; }
+    .reply-grid { grid-template-columns: 1fr; }
+    .header-title { font-size: 24px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-inner">
+    <div class="header-badge">The Outbound Guys</div>
+    <h1 class="header-title">Volume <span>Calculator</span></h1>
+    <p class="header-sub">Work out exactly how many domains and mailboxes you need.</p>
+  </div>
+</div>
+
+<div class="container">
+
+  <!-- SLIDERS -->
+  <div class="input-card">
+    <label class="field-label">Set your targets</label>
+
+    <!-- Emails per day slider -->
+    <div class="slider-group">
+      <div class="slider-header">
+        <div class="slider-name">Emails per day</div>
+        <div class="slider-value" id="emailsVal">150 <span>emails/day</span></div>
+      </div>
+      <input type="range" id="emailsSlider" min="10" max="1500" step="10" value="150">
+      <div class="slider-range-labels"><span>10</span><span>750</span><span>1,500</span></div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- Reply rate slider -->
+    <div class="slider-group">
+      <div class="slider-header">
+        <div class="slider-name">Reply rate</div>
+        <div class="slider-value" id="replyVal">3 <span>%</span></div>
+      </div>
+      <input type="range" id="replySlider" min="1" max="10" step="0.5" value="3">
+      <div class="slider-range-labels"><span>1%</span><span>5%</span><span>10%</span></div>
+    </div>
+  </div>
+
+  <!-- MAIN RESULTS -->
+  <div class="results-grid">
+    <div class="result-card highlight">
+      <span class="result-num" id="resDomains">5</span>
+      <div class="result-label">Domains needed</div>
+    </div>
+    <div class="result-card">
+      <span class="result-num" id="resMailboxes">10</span>
+      <div class="result-label">Mailboxes needed</div>
+    </div>
+    <div class="result-card">
+      <span class="result-num" id="resEmails">150</span>
+      <div class="result-label">Emails per day</div>
+    </div>
+  </div>
+
+  <!-- BREAKDOWN -->
+  <div class="section-card">
+    <div class="section-hdr">How it breaks down</div>
+    <div class="breakdown-row">
+      <div class="breakdown-left">
+        <strong>Emails per mailbox per day</strong>
+        <small>The safe sending limit per mailbox</small>
+      </div>
+      <div class="breakdown-right">15</div>
+    </div>
+    <div class="breakdown-row">
+      <div class="breakdown-left">
+        <strong>Mailboxes per domain</strong>
+        <small>2 mailboxes associated with each domain</small>
+      </div>
+      <div class="breakdown-right">2</div>
+    </div>
+    <div class="breakdown-row">
+      <div class="breakdown-left">
+        <strong>Total mailboxes needed</strong>
+        <small id="mailboxCalc">150 ÷ 15 = 10 mailboxes</small>
+      </div>
+      <div class="breakdown-right" id="breakMailboxes">10</div>
+    </div>
+    <div class="breakdown-row">
+      <div class="breakdown-left">
+        <strong>Total domains needed</strong>
+        <small id="domainCalc">10 mailboxes ÷ 2 = 5 domains</small>
+      </div>
+      <div class="breakdown-right" id="breakDomains">5</div>
+    </div>
+    <div class="breakdown-row">
+      <div class="breakdown-left">
+        <strong>Emails per week</strong>
+        <small>Sending 5 days a week</small>
+      </div>
+      <div class="breakdown-right" id="breakWeekly">750</div>
+    </div>
+    <div class="breakdown-row">
+      <div class="breakdown-left">
+        <strong>Emails per month</strong>
+        <small>Approximate (22 working days)</small>
+      </div>
+      <div class="breakdown-right" id="breakMonthly">3,300</div>
+    </div>
+  </div>
+
+  <!-- REPLY CAPACITY -->
+  <div class="section-card">
+    <div class="section-hdr">Expected replies at your volume</div>
+    <div class="reply-grid">
+      <div class="reply-card good">
+        <div class="reply-rate">Per Day</div>
+        <span class="reply-num" id="replyDay">5</span>
+        <div class="reply-label">replies/day</div>
+      </div>
+      <div class="reply-card avg">
+        <div class="reply-rate">Per Week</div>
+        <span class="reply-num" id="replyWeek">23</span>
+        <div class="reply-label">replies/week</div>
+      </div>
+      <div class="reply-card low">
+        <div class="reply-rate">Per Month</div>
+        <span class="reply-num" id="replyMonth">99</span>
+        <div class="reply-label">replies/month</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- WARMUP NOTICE -->
+  <div class="notice">
+    <div class="notice-icon">⚠️</div>
+    <div class="notice-text">
+      <strong>Don't forget warmup.</strong> New mailboxes need 2-4 weeks of warmup before hitting full send volume. Set up your infrastructure early and let it warm before you need it.
+    </div>
+  </div>
+
+  <!-- CTA -->
+  <div class="cta-block">
+    <div class="cta-inner">
+      <div class="cta-eyebrow">Want the full system?</div>
+      <div class="cta-title">Join the free community</div>
+      <div class="cta-sub">Get access to our proven copy frameworks, lead building guides, and everything you need to build an outbound system that actually works.</div>
+      <a href="https://skool.com/automated-outbound" target="_blank" class="cta-btn">Join Free → skool.com/automated-outbound</a>
+    </div>
+  </div>
+
+</div>
+
+<div class="footer">
+  The Outbound Guys &nbsp;·&nbsp; <a href="https://skool.com/automated-outbound" target="_blank">skool.com/automated-outbound</a>
+</div>
+
+<script>
+  const EMAILS_PER_MAILBOX = 15;
+  const MAILBOXES_PER_DOMAIN = 2;
+
+  const emailsSlider = document.getElementById('emailsSlider');
+  const replySlider = document.getElementById('replySlider');
+
+  function fmt(n) {
+    return n.toLocaleString();
+  }
+
+  function update() {
+    const emailsPerDay = parseInt(emailsSlider.value);
+    const replyRate = parseFloat(replySlider.value);
+
+    // Core calculations
+    const mailboxes = Math.ceil(emailsPerDay / EMAILS_PER_MAILBOX);
+    const domains = Math.ceil(mailboxes / MAILBOXES_PER_DOMAIN);
+    const actualEmails = mailboxes * EMAILS_PER_MAILBOX;
+    const weekly = actualEmails * 5;
+    const monthly = actualEmails * 22;
+
+    // Reply calculations
+    const repliesDay = Math.round(actualEmails * (replyRate / 100));
+    const repliesWeek = Math.round(weekly * (replyRate / 100));
+    const repliesMonth = Math.round(monthly * (replyRate / 100));
+
+    // Update slider displays
+    document.getElementById('emailsVal').innerHTML = `${fmt(emailsPerDay)} <span>emails/day</span>`;
+    document.getElementById('replyVal').innerHTML = `${replyRate} <span>%</span>`;
+
+    // Update main results
+    document.getElementById('resMailboxes').textContent = fmt(mailboxes);
+    document.getElementById('resDomains').textContent = fmt(domains);
+    document.getElementById('resEmails').textContent = fmt(actualEmails);
+
+    // Update breakdown
+    document.getElementById('mailboxCalc').textContent = `${fmt(emailsPerDay)} ÷ ${EMAILS_PER_MAILBOX} = ${fmt(mailboxes)} mailboxes`;
+    document.getElementById('domainCalc').textContent = `${fmt(mailboxes)} mailboxes ÷ ${MAILBOXES_PER_DOMAIN} = ${fmt(domains)} domains`;
+    document.getElementById('breakMailboxes').textContent = fmt(mailboxes);
+    document.getElementById('breakDomains').textContent = fmt(domains);
+    document.getElementById('breakWeekly').textContent = fmt(weekly);
+    document.getElementById('breakMonthly').textContent = fmt(monthly);
+
+    // Update replies
+    document.getElementById('replyDay').textContent = fmt(repliesDay);
+    document.getElementById('replyWeek').textContent = fmt(repliesWeek);
+    document.getElementById('replyMonth').textContent = fmt(repliesMonth);
+
+    // Update slider fill colour
+    const emailsPct = ((emailsPerDay - 10) / (1500 - 10)) * 100;
+    const replyPct = ((replyRate - 1) / (10 - 1)) * 100;
+    emailsSlider.style.background = `linear-gradient(to right, #6c3fe0 ${emailsPct}%, #e4e1ee ${emailsPct}%)`;
+    replySlider.style.background = `linear-gradient(to right, #6c3fe0 ${replyPct}%, #e4e1ee ${replyPct}%)`;
+  }
+
+  emailsSlider.addEventListener('input', update);
+  replySlider.addEventListener('input', update);
+
+  // Init
+  update();
+</script>
+</body>
+</html>
