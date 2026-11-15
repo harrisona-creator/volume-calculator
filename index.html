@@ -3,26 +3,31 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>The Outbound Guys — Volume Calculator</title>
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<title>ACE Volume Calculator</title>
+<meta name="description" content="Work out how many domains and mailboxes you need for your cold email volume. A calculator from ACE | Agency Client Engine.">
+<meta property="og:title" content="ACE Volume Calculator">
+<meta property="og:description" content="Work out how many domains and mailboxes you need for your cold email volume.">
+<meta name="theme-color" content="#F4FAFB">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=JetBrains+Mono:wght@500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg: #f5f4f8;
+    --bg: #F4FAFB;
     --white: #ffffff;
-    --black: #0d0d0f;
-    --purple: #6c3fe0;
-    --purple-light: #8b5cf6;
-    --purple-pale: #ede9fe;
-    --purple-mid: #ddd6fe;
-    --red: #dc2626;
+    --black: #101418;
+    --purple: #2929FF;
+    --purple-light: #5C5CFF;
+    --purple-pale: #EDEEFF;
+    --purple-mid: #D4D6FF;
+    --red: #C0262D;
     --red-pale: #fee2e2;
     --yellow: #b45309;
     --yellow-pale: #fef3c7;
-    --green: #15803d;
+    --green: #128075;
     --green-pale: #dcfce7;
-    --border: #e4e1ee;
-    --text: #16141f;
-    --muted: #6b7280;
+    --border: rgba(13,61,71,.16);
+    --text: #101418;
+    --muted: #56656B;
+    --teal: #0D3D47;
     --card: #ffffff;
     --radius: 14px;
   }
@@ -30,16 +35,17 @@
   * { box-sizing: border-box; margin: 0; padding: 0; }
 
   body {
-    font-family: 'DM Sans', sans-serif;
+    font-family: 'Space Grotesk', system-ui, sans-serif;
     background: var(--bg);
     color: var(--text);
     min-height: 100vh;
     -webkit-font-smoothing: antialiased;
   }
 
-  /* ── HEADER ── */
+  /* HEADER */
   .header {
-    background: var(--black);
+    background: var(--bg);
+    border-bottom: 1px solid var(--border);
     padding: 36px 24px 32px;
     text-align: center;
     position: relative;
@@ -49,25 +55,25 @@
     content: '';
     position: absolute;
     bottom: 0; left: 0; right: 0;
-    height: 2px;
-    background: linear-gradient(90deg, transparent, var(--purple), var(--purple-light), var(--purple), transparent);
+    height: 0;
   }
   .header::before {
     content: '';
     position: absolute;
     inset: 0;
-    background-image: radial-gradient(circle at 1px 1px, rgba(108,63,224,0.15) 1px, transparent 0);
+    background-image: radial-gradient(circle at 1px 1px, rgba(41,41,255,0.15) 1px, transparent 0);
     background-size: 28px 28px;
     pointer-events: none;
   }
   .header-inner { position: relative; z-index: 1; }
   .header-badge {
     display: inline-block;
-    background: rgba(108,63,224,0.2);
-    border: 1px solid rgba(108,63,224,0.4);
-    color: var(--purple-light);
+    background: var(--white);
+    border: 1px solid var(--border);
+    color: var(--teal);
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
     font-size: 11px;
-    font-weight: 600;
+    font-weight: 500;
     letter-spacing: 2px;
     text-transform: uppercase;
     padding: 5px 14px;
@@ -75,29 +81,30 @@
     margin-bottom: 18px;
   }
   .header-title {
-    font-family: 'Outfit', sans-serif;
+    font-family: 'Archivo Black', 'Arial Black', sans-serif;
     font-size: clamp(26px, 5vw, 44px);
-    font-weight: 800;
-    color: var(--white);
+    font-weight: 400;
+    color: var(--text);
     line-height: 1.1;
     letter-spacing: -0.5px;
+    text-transform: uppercase;
   }
-  .header-title span { color: var(--purple-light); }
+  .header-title span { color: var(--purple); }
   .header-sub {
     margin-top: 12px;
-    font-size: 15px;
-    color: rgba(255,255,255,0.5);
+    font-size: 16px;
+    color: var(--muted);
     font-weight: 400;
   }
 
-  /* ── CONTAINER ── */
+  /* CONTAINER */
   .container {
     max-width: 740px;
     margin: 0 auto;
     padding: 36px 20px 72px;
   }
 
-  /* ── SLIDER CARD ── */
+  /* SLIDER CARD */
   .input-card {
     background: var(--card);
     border: 1.5px solid var(--border);
@@ -108,6 +115,7 @@
   }
 
   .field-label {
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
     font-size: 12px;
     font-weight: 600;
     letter-spacing: 1.5px;
@@ -135,9 +143,9 @@
     color: var(--text);
   }
   .slider-value {
-    font-family: 'Outfit', sans-serif;
+    font-family: 'Archivo Black', 'Arial Black', sans-serif;
     font-size: 28px;
-    font-weight: 800;
+    font-weight: 400;
     color: var(--purple);
     line-height: 1;
   }
@@ -146,7 +154,7 @@
     font-weight: 500;
     color: var(--muted);
     margin-left: 4px;
-    font-family: 'DM Sans', sans-serif;
+    font-family: 'Space Grotesk', system-ui, sans-serif;
   }
 
   /* Custom range slider */
@@ -169,11 +177,11 @@
     background: var(--purple);
     cursor: pointer;
     border: 3px solid white;
-    box-shadow: 0 2px 8px rgba(108,63,224,0.4);
+    box-shadow: 0 2px 8px rgba(41,41,255,0.4);
     transition: box-shadow 0.2s;
   }
   input[type=range]::-webkit-slider-thumb:hover {
-    box-shadow: 0 2px 16px rgba(108,63,224,0.6);
+    box-shadow: 0 2px 16px rgba(41,41,255,0.6);
   }
   input[type=range]::-moz-range-thumb {
     width: 22px;
@@ -182,7 +190,7 @@
     background: var(--purple);
     cursor: pointer;
     border: 3px solid white;
-    box-shadow: 0 2px 8px rgba(108,63,224,0.4);
+    box-shadow: 0 2px 8px rgba(41,41,255,0.4);
   }
 
   .slider-range-labels {
@@ -201,8 +209,9 @@
     margin: 28px 0;
   }
 
-  /* ── RESULTS ── */
+  /* RESULTS */
   .results-title {
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
     font-size: 12px;
     font-weight: 600;
     letter-spacing: 1.5px;
@@ -245,9 +254,9 @@
     background: var(--purple-pale);
   }
   .result-num {
-    font-family: 'Outfit', sans-serif;
+    font-family: 'Archivo Black', 'Arial Black', sans-serif;
     font-size: 36px;
-    font-weight: 800;
+    font-weight: 400;
     color: var(--purple);
     display: block;
     line-height: 1;
@@ -273,6 +282,7 @@
     box-shadow: 0 1px 4px rgba(0,0,0,0.04);
   }
   .section-hdr {
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
     font-size: 12px;
     font-weight: 600;
     letter-spacing: 1.5px;
@@ -311,9 +321,9 @@
   .breakdown-left strong { font-weight: 600; }
   .breakdown-left small { display: block; font-size: 12px; color: var(--muted); margin-top: 2px; }
   .breakdown-right {
-    font-family: 'Outfit', sans-serif;
+    font-family: 'Archivo Black', 'Arial Black', sans-serif;
     font-size: 20px;
-    font-weight: 700;
+    font-weight: 400;
     color: var(--purple);
     white-space: nowrap;
     margin-left: 16px;
@@ -333,6 +343,7 @@
     text-align: center;
   }
   .reply-rate {
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
     font-size: 11px;
     font-weight: 700;
     letter-spacing: 1px;
@@ -341,9 +352,9 @@
     margin-bottom: 6px;
   }
   .reply-num {
-    font-family: 'Outfit', sans-serif;
+    font-family: 'Archivo Black', 'Arial Black', sans-serif;
     font-size: 22px;
-    font-weight: 800;
+    font-weight: 400;
     color: var(--text);
     display: block;
     margin-bottom: 2px;
@@ -355,6 +366,9 @@
   .reply-card.good .reply-num { color: var(--green); }
   .reply-card.avg .reply-num { color: #d97706; }
   .reply-card.low .reply-num { color: var(--purple); }
+  .cta-btn { font-family: 'Space Grotesk', system-ui, sans-serif !important; font-weight: 700 !important; font-size: 15px !important; }
+  .cta-title { text-transform: uppercase; }
+  a:focus-visible, input:focus-visible { outline: 2px solid var(--purple); outline-offset: 3px; }
 
   /* Warmup notice */
   .notice {
@@ -385,11 +399,12 @@
     content: '';
     position: absolute;
     inset: 0;
-    background-image: radial-gradient(circle at 1px 1px, rgba(108,63,224,0.12) 1px, transparent 0);
+    background-image: radial-gradient(circle at 1px 1px, rgba(41,41,255,0.12) 1px, transparent 0);
     background-size: 24px 24px;
   }
   .cta-inner { position: relative; z-index: 1; }
   .cta-eyebrow {
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
     font-size: 11px;
     font-weight: 600;
     letter-spacing: 2px;
@@ -398,9 +413,9 @@
     margin-bottom: 10px;
   }
   .cta-title {
-    font-family: 'Outfit', sans-serif;
+    font-family: 'Archivo Black', 'Arial Black', sans-serif;
     font-size: 22px;
-    font-weight: 800;
+    font-weight: 400;
     color: var(--white);
     margin-bottom: 8px;
     line-height: 1.2;
@@ -418,12 +433,12 @@
     text-decoration: none;
     padding: 14px 32px;
     border-radius: 10px;
-    font-family: 'Outfit', sans-serif;
+    font-family: 'Archivo Black', 'Arial Black', sans-serif;
     font-size: 14px;
     font-weight: 700;
     letter-spacing: 0.3px;
     transition: background 0.2s, transform 0.1s;
-    box-shadow: 0 4px 20px rgba(108,63,224,0.5);
+    box-shadow: 0 4px 20px rgba(41,41,255,0.5);
   }
   .cta-btn:hover { background: var(--purple-light); transform: translateY(-1px); }
 
@@ -449,8 +464,8 @@
 
 <div class="header">
   <div class="header-inner">
-    <div class="header-badge">The Outbound Guys</div>
-    <h1 class="header-title">Volume <span>Calculator</span></h1>
+    <div class="header-badge">ACE | Agency Client Engine</div>
+    <h1 class="header-title">ACE Volume <span>Calculator</span></h1>
     <p class="header-sub">Work out exactly how many domains and mailboxes you need.</p>
   </div>
 </div>
@@ -571,9 +586,9 @@
 
   <!-- WARMUP NOTICE -->
   <div class="notice">
-    <div class="notice-icon">⚠️</div>
+    <div class="notice-icon" aria-hidden="true">⚠️</div>
     <div class="notice-text">
-      <strong>Don't forget warmup.</strong> New mailboxes need 2-4 weeks of warmup before hitting full send volume. Set up your infrastructure early and let it warm before you need it.
+      <strong>Don't forget warmup.</strong> New mailboxes need 2 to 4 weeks of warmup before hitting full send volume. Set up your infrastructure early and let it warm before you need it.
     </div>
   </div>
 
@@ -581,16 +596,16 @@
   <div class="cta-block">
     <div class="cta-inner">
       <div class="cta-eyebrow">Want the full system?</div>
-      <div class="cta-title">Join the free community</div>
-      <div class="cta-sub">Get access to our proven copy frameworks, lead building guides, and everything you need to build an outbound system that actually works.</div>
-      <a href="https://skool.com/automated-outbound" target="_blank" class="cta-btn">Join Free → skool.com/automated-outbound</a>
+      <div class="cta-title">Join the ACE community</div>
+      <div class="cta-sub">Get our copy frameworks, lead building guides and everything you need to build an outbound system that books qualified calls.</div>
+      <a href="https://www.skool.com/ace/about" target="_blank" rel="noopener" class="cta-btn">Join the ACE Community</a>
     </div>
   </div>
 
 </div>
 
 <div class="footer">
-  The Outbound Guys &nbsp;·&nbsp; <a href="https://skool.com/automated-outbound" target="_blank">skool.com/automated-outbound</a>
+  ACE | Agency Client Engine &nbsp;·&nbsp; <a href="https://aceclients.com" target="_blank" rel="noopener">aceclients.com</a> &nbsp;·&nbsp; <a href="https://www.skool.com/ace/about" target="_blank" rel="noopener">skool.com/ace</a>
 </div>
 
 <script>
@@ -642,11 +657,11 @@
     document.getElementById('replyWeek').textContent = fmt(repliesWeek);
     document.getElementById('replyMonth').textContent = fmt(repliesMonth);
 
-    // Update slider fill colour
+    // Update slider fill color
     const emailsPct = ((emailsPerDay - 10) / (1500 - 10)) * 100;
     const replyPct = ((replyRate - 1) / (10 - 1)) * 100;
-    emailsSlider.style.background = `linear-gradient(to right, #6c3fe0 ${emailsPct}%, #e4e1ee ${emailsPct}%)`;
-    replySlider.style.background = `linear-gradient(to right, #6c3fe0 ${replyPct}%, #e4e1ee ${replyPct}%)`;
+    emailsSlider.style.background = `linear-gradient(to right, #2929FF ${emailsPct}%, #D3E1E5 ${emailsPct}%)`;
+    replySlider.style.background = `linear-gradient(to right, #2929FF ${replyPct}%, #D3E1E5 ${replyPct}%)`;
   }
 
   emailsSlider.addEventListener('input', update);
